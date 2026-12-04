@@ -1,6 +1,6 @@
 {
   "name": "dsh-usage-prism",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "侧边栏用量面板：按本日 / 本周 / 本月 / 本年把 token 用量、时间去向与逐模型性能拆开来看。只读本机会话日志。",
   "type": "module",
   "license": "MIT",
