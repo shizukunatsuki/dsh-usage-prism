@@ -1,0 +1,5 @@
+# 组合包补丁：插入一条全局插件行。Host 半边自己 inject webServer 与
+# sessionQuery，缺任何一个服务时整条安静地不激活——面板不出现，dsh 照常跑。
+- insert:
+    - id: usage-prism
+      name: 'dsh-usage-prism'

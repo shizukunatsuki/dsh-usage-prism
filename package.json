@@ -1,0 +1,62 @@
+{
+  "name": "dsh-usage-prism",
+  "version": "0.1.0",
+  "description": "侧边栏用量面板：按本日 / 本周 / 本月 / 本年把 token 用量、时间去向与逐模型性能拆开来看。只读本机会话日志。",
+  "type": "module",
+  "license": "MIT",
+  "author": "shizukunatsuki",
+  "homepage": "https://github.com/shizukunatsuki/dsh-usage-prism#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shizukunatsuki/dsh-usage-prism.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shizukunatsuki/dsh-usage-prism/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin",
+    "bundle",
+    "usage",
+    "tokens",
+    "sidebar"
+  ],
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./icon.svg": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "dsh": "^0.2.3-alpha.3"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:conformance": "node test/conformance.mjs",
+    "demo": "node demo/build.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

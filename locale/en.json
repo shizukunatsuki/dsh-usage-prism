@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Usage",
+    "description": "A usage panel in the sidebar: token usage, where time went (waiting, generating, tools) and per-model performance for today, this week, this month or this year. Open it from the Usage icon in the sidebar. It only reads local session logs — no network, no session changes. Sessions forked from another session are counted once per copy, so cross-session totals can run high.",
+    "detail": "docs/DETAIL.md"
+  }
+}
