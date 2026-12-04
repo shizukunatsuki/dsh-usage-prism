@@ -74,6 +74,7 @@ dsh 的侧边栏用量面板：看 token 用量、时间去向与逐模型性能
 
 | 填什么 | 例子 |
 |---|---|
+| npm 包名 | `dsh-usage-prism` |
 | GitHub 仓库地址 | `https://github.com/shizukunatsuki/dsh-usage-prism` |
 | 本地目录（绝对路径） | `/your/path/dsh-usage-prism` |
 
