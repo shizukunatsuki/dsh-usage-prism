@@ -126,6 +126,18 @@ npm run demo             # 重新生成 README 里的截图（需要本机 Chrom
 
 改 `lib/fold.js` 的记账规则时，记得把 `FOLD_VERSION` 加一——它会作为磁盘摘要键的前缀，不加的话旧摘要会被当成「会话没变化」继续复用。
 
+## 发布
+
+改 `package.json` 的 `version` 推到 `main` 就会发布——`.github/workflows/publish.yml` 会先跑测试，再看这个版本是不是已经在 registry 上。打 `v*` tag 走同一条流水线，也可以在 Actions 里手动触发。
+
+用的是 npm 的 Trusted Publishing：仓库里不存任何长期令牌，发布权限来自 GitHub 的 OIDC 短期凭证。包还没在 npm 上注册时，流水线只留一条提示、不报错。
+
+第一次发布需要手动一次（registry 上还不存在的包无法绑定 Trusted Publisher）：
+
+1. 本地 `npm login`，然后 `npm publish`
+2. 在 npm 的包设置 → Trusted Publishing 填：Organization or user `shizukunatsuki`、Repository `dsh-usage-prism`、Workflow filename `publish.yml`
+3. 之后只改版本号、push
+
 ## 许可
 
 MIT

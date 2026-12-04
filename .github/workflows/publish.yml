@@ -1,0 +1,66 @@
+name: publish
+
+# 版本号推上 main 就发布；也可以打 tag（v0.1.1）或手动触发。
+# 走 npm 的 Trusted Publishing：不需要在仓库里存任何长期 token。
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: 工具版本
+        run: node --version && npm --version
+
+      - name: 测试
+        run: npm test
+
+      - name: 判断这个版本还要不要发布
+        id: state
+        run: |
+          set -euo pipefail
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+          if [[ "$GITHUB_REF_NAME" == v* && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::tag $GITHUB_REF_NAME 和 package.json 的 $version 对不上"
+            exit 1
+          fi
+
+          if ! npm view "$name" version >/dev/null 2>&1; then
+            echo "skip=not-registered" >> "$GITHUB_OUTPUT"
+            echo "::notice::$name 还没在 npm 上出现过。先手动发布一次，再到 npm 的包设置里绑定 Trusted Publisher；之后这条流水线才会生效。"
+            exit 0
+          fi
+
+          if npm view "$name@$version" version >/dev/null 2>&1; then
+            echo "skip=already-published" >> "$GITHUB_OUTPUT"
+            echo "::notice::$name@$version 已经在 registry 上，这次不动。"
+            exit 0
+          fi
+
+          echo "skip=none" >> "$GITHUB_OUTPUT"
+
+      - name: 发布
+        if: steps.state.outputs.skip == 'none'
+        run: npm publish --provenance --access public
