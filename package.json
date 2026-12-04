@@ -38,7 +38,8 @@
     "client.js",
     "lib/*.js",
     "locale/*.json",
-    "docs",
+    "docs/DETAIL.md",
+    "docs/preview.png",
     "icon.svg",
     "cordis.patch.yml"
   ],

@@ -2,7 +2,7 @@
 
 dsh 的侧边栏用量面板：看 token 用量、时间去向与逐模型性能，按**本日 / 本周 / 本月 / 本年**四个尺度分开统计。
 
-![用量面板示意图：热力图、token 用量与时间去向两张卡、逐模型明细表](docs/banner.svg)
+![用量面板示意图：热力图、token 用量与时间去向两张卡、逐模型明细表](https://raw.githubusercontent.com/shizukunatsuki/dsh-usage-prism/main/docs/banner.svg)
 
 ## 设计取向
 
@@ -30,20 +30,20 @@ dsh 的侧边栏用量面板：看 token 用量、时间去向与逐模型性能
 
 截图用的是合成数据，模型名是占位符。
 
-![本周视图：七个热力格子、token 用量与时间去向两张卡、逐模型明细表](docs/preview.png)
+![本周视图：七个热力格子、token 用量与时间去向两张卡、逐模型明细表](https://raw.githubusercontent.com/shizukunatsuki/dsh-usage-prism/main/docs/preview.png)
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="docs/images/day-light.png" alt="本日视图，鼠标停在 14:00 那一格上，弹出模型分布与输入输出" width="470"></td>
-    <td width="50%" align="center"><img src="docs/images/week-dark.png" alt="深色主题下的本周视图" width="470"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/shizukunatsuki/dsh-usage-prism/main/docs/images/day-light.png" alt="本日视图，鼠标停在 14:00 那一格上，弹出模型分布与输入输出" width="470"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/shizukunatsuki/dsh-usage-prism/main/docs/images/week-dark.png" alt="深色主题下的本周视图" width="470"></td>
   </tr>
   <tr>
     <td align="center"><b>本日</b> · 24 格按小时，悬浮看明细</td>
     <td align="center"><b>本周</b> · 深色主题</td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="docs/images/month-light.png" alt="本月视图：按日历铺开的热力图" width="470"></td>
-    <td width="50%" align="center"><img src="docs/images/year-light.png" alt="本年视图：按周分列的热力图" width="470"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/shizukunatsuki/dsh-usage-prism/main/docs/images/month-light.png" alt="本月视图：按日历铺开的热力图" width="470"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/shizukunatsuki/dsh-usage-prism/main/docs/images/year-light.png" alt="本年视图：按周分列的热力图" width="470"></td>
   </tr>
   <tr>
     <td align="center"><b>本月</b> · 按日历铺开</td>
